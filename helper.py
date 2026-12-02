@@ -1,3 +1,4 @@
+import re
 import json
 import hashlib
 
@@ -88,7 +89,8 @@ def add_current_to_history():
 
 
 def get_absolute_image_path(album_name: str) -> Path:
-    return ABSOLUTE_IMAGES_PATH / f"{album_name}.jpg"
+    safe_name = re.sub(r'[^a-zA-Z0-9.]', '_', album_name)
+    return ABSOLUTE_IMAGES_PATH / f"{safe_name}.jpg"
 
 
 def get_relative_image_path(album_name: str) -> str:
